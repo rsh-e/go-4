@@ -78,7 +78,10 @@ func main() {
 	flag.Parse()
 
 	//TODO Create a Listener for TCP connections on the port given above.
-	ln, _ := net.Listen("tcp", *addrPtr)
+	ln, lnErr := net.Listen("tcp", *addrPtr)
+	if lnErr != nil {
+		fmt.Println("lnErr:", lnErr)
+	}
 	fmt.Println("Server is listening...")
 	//Create a channel for connections
 	conns := make(chan net.Conn)

@@ -49,13 +49,10 @@ func main() {
 	// TODO Start getting and sending user messages.
 
 	// input := bufio.NewReader(os.Stdin)
-	conn, _ := net.Dial("tcp", *addrPtr)
-	// for {
-	// 	fmt.Printf("Enter Text: ")
-	// 	msg, _ := input.ReadString('\n')
-	// 	fmt.Fprintln(conn, msg)
-	// 	read(conn)
-	// }
+	conn, connErr := net.Dial("tcp", *addrPtr)
+	if connErr != nil {
+		fmt.Println("connErr:", connErr)
+	}
 	fmt.Println("Client is running")
 	go read(&conn)
 	write(&conn)
