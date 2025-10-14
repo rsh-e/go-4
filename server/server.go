@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"flag"
 	"fmt"
 	"net"
 )
@@ -69,29 +70,15 @@ func handleMessages(clients map[int]net.Conn, msg Message) {
 	}
 }
 
-// func handleConnection(conn net.Conn) {
-// 	for {
-// 		reader := bufio.NewReader(conn)
-// 		msg, _ := reader.ReadString('\n')
-// 		fmt.Println(msg)
-// 		fmt.Fprintln(conn, "OK")
-// 	}
-// }
-
 func main() {
 	// Read in the network port we should listen on, from the commandline argument.
-	// ln, _ := net.Listen("tcp", "localhost:8030")
-	// for {
-	// 	conn, _ := ln.Accept()
-	// 	go handleConnection(conn)
-	// }
 
 	// Default to port 8030
-	// portPtr := flag.String("port", ":8030", "port to listen on")
-	// flag.Parse()
+	addrPtr := flag.String("ip", "127.0.0.1:8030", "IP:port string to connect to")
+	flag.Parse()
 
 	//TODO Create a Listener for TCP connections on the port given above.
-	ln, _ := net.Listen("tcp", "localhost:8030")
+	ln, _ := net.Listen("tcp", *addrPtr)
 	fmt.Println("Server is listening...")
 	//Create a channel for connections
 	conns := make(chan net.Conn)
